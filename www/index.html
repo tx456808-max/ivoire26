@@ -5,18 +5,132 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ivoire FCM26</title>
   <style>
-    body { margin: 0; background: #070b14; color: #f8fafc; font-family: system-ui, sans-serif; padding: 16px; }
-    h1 { color: #f59e0b; font-size: 1.3rem; margin: 0 0 8px; }
-    .box { background: #111827; border: 1px solid #1e293b; border-radius: 12px; padding: 14px; margin-top: 12px; }
-    button { background: #f59e0b; color: #090d16; border: none; border-radius: 8px; padding: 10px 14px; font-weight: 700; cursor: pointer; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #070b14;
+      color: #f8fafc;
+    }
+    h1 {
+      color: #f59e0b;
+      font-size: 1.4rem;
+      margin: 0 0 8px 0;
+    }
+    p {
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .box {
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    button {
+      background: #f59e0b;
+      color: #090d16;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+    .stat {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #1f2937;
+      font-size: 0.95rem;
+    }
+    .stat:last-child {
+      border-bottom: none;
+    }
   </style>
 </head>
 <body>
   <h1>IVOIRE FCM26</h1>
-  <p>Application Android — Directeur Sportif & Président, Matchs 2D et Stade Évolutif.</p>
-  <div class="box">
-    <p id="status">Ressources locales prêtes.</p>
-    <button onclick="document.getElementById('status').textContent = 'Moteur local actif — Saison 2026 en cours.'">Lancer la Saison</button>
+  <p>Directeur Sportif &amp; Président — Saison 2026</p>
+
+  <div id="home-screen" class="box">
+    <p id="status">Moteur local actif — Prêt à démarrer la saison.</p>
+    <button id="start-btn" type="button">Lancer la Saison</button>
   </div>
+
+  <div id="season-screen" class="box hidden">
+    <h2 style="margin:0 0 10px 0; font-size:1.15rem; color:#fbbf24;">Tableau de Bord — Saison 2026</h2>
+    <div class="stat"><span>Journée</span><strong id="matchday">1 / 30</strong></div>
+    <div class="stat"><span>Budget Club</span><strong id="budget">250 000 000 FCFA</strong></div>
+    <div class="stat"><span>Moral de l'équipe</span><strong id="morale">80%</strong></div>
+    <div class="stat"><span>Dernier résultat</span><strong id="last-result">En attente du coup d'envoi</strong></div>
+
+    <button id="next-match-btn" type="button">Jouer la Journée Suivante</button>
+    <button id="reset-btn" type="button" style="background:#334155; color:#f8fafc;">Retour à l'accueil</button>
+  </div>
+
+  <script>
+    let day = 1;
+    let budget = 250000000;
+    let morale = 80;
+
+    const homeScreen = document.getElementById("home-screen");
+    const seasonScreen = document.getElementById("season-screen");
+    const startBtn = document.getElementById("start-btn");
+    const nextMatchBtn = document.getElementById("next-match-btn");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function updateUI(resultText) {
+      document.getElementById("matchday").textContent = day + " / 30";
+      document.getElementById("budget").textContent = budget.toLocaleString("fr-FR") + " FCFA";
+      document.getElementById("morale").textContent = morale + "%";
+      if (resultText) {
+        document.getElementById("last-result").textContent = resultText;
+      }
+    }
+
+    startBtn.addEventListener("click", function () {
+      homeScreen.classList.add("hidden");
+      seasonScreen.classList.remove("hidden");
+      updateUI("Saison lancée ! Prépare ton premier match.");
+    });
+
+    nextMatchBtn.addEventListener("click", function () {
+      if (day > 30) {
+        updateUI("Saison terminée ! Appuie sur Retour à l'accueil.");
+        return;
+      }
+      const butsPour = Math.floor(Math.random() * 4);
+      const butsContre = Math.floor(Math.random() * 3);
+      let issue = "";
+      if (butsPour > butsContre) {
+        budget += 10000000;
+        morale = Math.min(100, morale + 5);
+        issue = "Victoire " + butsPour + "-" + butsContre + " (+10M FCFA)";
+      } else if (butsPour === butsContre) {
+        budget += 4000000;
+        issue = "Nul " + butsPour + "-" + butsContre + " (+4M FCFA)";
+      } else {
+        morale = Math.max(20, morale - 5);
+        issue = "Défaite " + butsPour + "-" + butsContre;
+      }
+      day += 1;
+      updateUI(issue);
+    });
+
+    resetBtn.addEventListener("click", function () {
+      day = 1;
+      budget = 250000000;
+      morale = 80;
+      seasonScreen.classList.add("hidden");
+      homeScreen.classList.remove("hidden");
+    });
+  </script>
 </body>
 </html>
