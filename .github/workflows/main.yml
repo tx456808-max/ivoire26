@@ -18,6 +18,9 @@ jobs:
           distribution: "temurin"
           java-version: "21"
 
+      - name: Synchroniser Capacitor avec Android
+        run: npx cap sync android
+
       - name: Donner les droits à gradlew et compiler l'APK
         working-directory: android
         run: |
