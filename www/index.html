@@ -6,16 +6,18 @@
   <title>Ivoire FCM26</title>
   <style>
     :root {
-      --bg: #060911;
-      --panel: #0f172a;
-      --panel-2: #162033;
-      --border: #1e293b;
-      --amber: #f59e0b;
-      --amber-2: #fbbf24;
-      --green: #10b981;
-      --red: #ef4444;
+      --bg-dark: #070b12;
+      --panel: rgba(15, 23, 42, 0.92);
+      --panel-light: rgba(30, 41, 59, 0.88);
+      --border: rgba(148, 163, 184, 0.22);
+      --blue: #1d6fe8;
+      --blue-bright: #2580ff;
+      --orange: #f5820d;
+      --orange-bright: #ff9914;
+      --green: #16a34a;
+      --gold: #fbbf24;
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #cbd5e1;
     }
 
     * {
@@ -25,682 +27,642 @@
 
     body {
       margin: 0;
-      padding: 0 0 78px 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 50% 25%, rgba(22, 101, 52, 0.35), rgba(7, 11, 18, 0.94) 65%),
+        linear-gradient(180deg, #0c1424 0%, #060911 100%);
       color: var(--text);
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
-    .topbar {
-      background: linear-gradient(180deg, #111c33 0%, #0b1220 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+    .screen {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 14px 20px 14px;
+      position: relative;
     }
 
-    .brand-row {
+    .screen.active {
+      display: flex;
+    }
+
+    .stadium-bg {
+      background:
+        linear-gradient(180deg, rgba(8, 15, 28, 0.62) 0%, rgba(8, 15, 28, 0.88) 65%, rgba(6, 9, 17, 0.98) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(20, 83, 45, 0.45) 0px,
+          rgba(20, 83, 45, 0.45) 36px,
+          rgba(22, 101, 52, 0.45) 36px,
+          rgba(22, 101, 52, 0.45) 72px
+        );
+    }
+
+    .header-banner {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .logo-fcm {
+      font-size: 2.3rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      line-height: 1;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .logo-fcm span {
+      color: var(--orange-bright);
+    }
+
+    .logo-sub {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    .panel-title {
+      background: linear-gradient(180deg, #3b6998 0%, #24476b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 10px 12px;
+      text-align: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-blue {
+      width: 100%;
+      background: linear-gradient(180deg, var(--blue-bright) 0%, var(--blue) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 16px 14px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 111, 232, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .btn-blue small {
+      display: block;
+      font-size: 0.85rem;
+      margin-top: 4px;
+      opacity: 0.95;
+    }
+
+    .btn-orange {
+      width: 100%;
+      background: linear-gradient(180deg, var(--orange-bright) 0%, var(--orange) 100%);
+      color: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 14px 12px;
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(245, 130, 13, 0.35);
+    }
+
+    .btn-green {
+      width: 100%;
+      background: linear-gradient(180deg, #22c55e 0%, var(--green) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 13px 12px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .menu-card {
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .menu-card:active {
+      transform: scale(0.99);
+      border-color: var(--orange-bright);
+    }
+
+    .menu-card h3 {
+      margin: 0 0 6px 0;
+      color: var(--orange-bright);
+      font-size: 1.08rem;
+      text-transform: uppercase;
+      font-weight: 900;
+    }
+
+    .menu-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .avatar-stage {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 10px;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .character-frame {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.22) 0%, rgba(22, 101, 52, 0.45) 100%);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 250px;
+    }
+
+    .custom-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .selector-bar {
+      display: grid;
+      grid-template-columns: 36px 1fr 36px;
+      align-items: center;
+      gap: 6px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+    }
+
+    .arrow-btn {
+      background: var(--blue-bright);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      height: 30px;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .selector-label {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .input-light {
+      width: 100%;
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    select.select-dark {
+      width: 100%;
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .club-list {
+      max-height: 290px;
+      overflow-y: auto;
+      background: #f8fafc;
+      color: #0f172a;
+      border-radius: 10px;
+      border: 2px solid #334155;
+      margin-bottom: 10px;
+    }
+
+    .club-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-    }
-
-    .brand-title {
-      font-size: 1.05rem;
+      padding: 9px 10px;
+      border-bottom: 1px solid #cbd5e1;
       font-weight: 800;
-      letter-spacing: 0.4px;
-      color: var(--amber);
+      font-size: 0.88rem;
+      cursor: pointer;
     }
 
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #34d399;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+    .club-item.selected {
+      background: #fde68a;
     }
 
-    .hud {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    .ovr-box {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.85rem;
+    }
+
+    .manager-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.95);
+      border-top: 2px solid var(--orange-bright);
+      padding: 8px 12px;
+      border-radius: 10px;
       margin-top: 10px;
     }
 
-    .hud-item {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
+    .manager-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    .hud-label {
+    .level-badge {
+      background: var(--orange);
+      color: #090d16;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .country-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 8px 0 12px 0;
+    }
+
+    .country-chip {
+      background: #1e293b;
+      border: 1px solid #475569;
+      border-radius: 7px;
+      padding: 6px 4px;
+      text-align: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .country-chip.active {
+      border-color: var(--gold);
+      background: #334155;
+      color: var(--gold);
+    }
+
+    .role-btn {
+      padding: 11px 8px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      font-weight: 900;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #fff;
+      background: var(--blue);
+    }
+
+    .role-btn.active {
+      border-color: #4ade80;
+      box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .stat-tile {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px;
+      text-align: center;
+    }
+
+    .stat-tile small {
+      display: block;
       font-size: 0.68rem;
       color: var(--muted);
       text-transform: uppercase;
     }
 
-    .hud-val {
-      font-size: 0.84rem;
-      font-weight: 700;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .stat-tile strong {
+      font-size: 0.92rem;
+      color: var(--gold);
     }
 
-    .container {
-      padding: 12px 14px;
-    }
-
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
+    .committee-box {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 12px;
       padding: 14px;
+      text-align: center;
       margin-bottom: 12px;
     }
 
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin: 0 0 10px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .pitch {
-      position: relative;
-      height: 175px;
-      border-radius: 10px;
-      background: repeating-linear-gradient(
-        90deg,
-        #14532d 0px,
-        #14532d 28px,
-        #166534 28px,
-        #166534 56px
-      );
-      border: 2px solid rgba(255, 255, 255, 0.45);
-      overflow: hidden;
-    }
-
-    .pitch::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: rgba(255, 255, 255, 0.35);
-    }
-
-    .pitch-circle {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 44px;
-      height: 44px;
-      margin: -22px 0 0 -22px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-    }
-
-    .dot {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      transition: left 0.35s ease, top 0.35s ease;
-      box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
-    }
-
-    .dot-home {
-      background: var(--amber-2);
-      border: 2px solid #090d16;
-    }
-
-    .dot-away {
-      background: #38bdf8;
-      border: 2px solid #090d16;
-    }
-
-    .ball {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 1.5px solid #090d16;
-      transform: translate(-50%, -50%);
-      transition: left 0.3s ease, top 0.3s ease;
-      z-index: 4;
-    }
-
-    .scoreboard {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--panel-2);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      font-weight: 700;
-    }
-
-    .score-big {
-      font-size: 1.25rem;
-      color: var(--amber-2);
-      padding: 0 10px;
-    }
-
-    .feed {
-      margin-top: 10px;
-      max-height: 115px;
-      overflow-y: auto;
-      font-size: 0.82rem;
-      color: #cbd5e1;
-      background: #090e1a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-
-    .feed div {
-      padding: 3px 0;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
-    }
-
-    .feed div:last-child {
-      border-bottom: none;
-    }
-
-    .btn {
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .btn-primary {
-      background: var(--amber);
-      color: #090d16;
-    }
-
-    .btn-secondary {
-      background: #1e293b;
-      color: var(--text);
-      border: 1px solid #334155;
-    }
-
-    .btn-sm {
-      width: auto;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      margin-top: 0;
-    }
-
-    select {
-      width: 100%;
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid #334155;
-      border-radius: 8px;
-      padding: 9px 10px;
-      font-size: 0.88rem;
-      margin-top: 6px;
-    }
-
-    .player-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 8px;
-    }
-
-    .player-row:last-child {
-      border-bottom: none;
-    }
-
-    .pos-tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 6px;
-      border-radius: 5px;
-      background: #1e293b;
-      color: var(--amber-2);
-      margin-right: 6px;
-    }
-
-    .sub-meta {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-
-    th, td {
-      padding: 7px 4px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-    }
-
-    .my-club {
-      color: var(--amber-2);
-      font-weight: 700;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #0b1220;
-      border-top: 1px solid var(--border);
+    .hub-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      z-index: 30;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    .nav-btn {
-      background: transparent;
-      border: none;
+    .hub-tab {
+      background: #1e293b;
       color: var(--muted);
-      padding: 10px 6px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 6px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: var(--amber);
-      background: rgba(245, 158, 11, 0.08);
+    .hub-tab.active {
+      background: var(--orange);
+      color: #090d16;
+      border-color: var(--orange-bright);
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand-row">
-      <div class="brand-title">IVOIRE FCM26</div>
-      <div class="badge" id="day-badge">J1 / 14</div>
+
+  <!-- ÉCRAN 1 : SÉLECTIONNER LES DONNÉES DE JEU -->
+  <section id="screen-data" class="screen stadium-bg active">
+    <div style="margin-top: 24px;">
+      <div class="header-banner">
+        <div class="logo-fcm">IVOIRE <span>FCM26</span></div>
+        <div class="logo-sub">Football Club Management</div>
+      </div>
+
+      <div class="panel-title" style="margin-bottom: 24px;">Sélectionner les données de jeu</div>
+
+      <button class="btn-blue" onclick="selectDataPack('31/12/2025')">
+        Lancer les données
+        <small>31/12/2025</small>
+      </button>
+
+      <button class="btn-blue" onclick="selectDataPack('30/01/2026')">
+        Transfert de données le plus récent
+        <small>30/01/2026</small>
+      </button>
     </div>
-    <div class="hud">
-      <div class="hud-item">
-        <div class="hud-label">Budget</div>
-        <div class="hud-val" id="hud-budget">350M FCFA</div>
+
+    <button class="btn-orange" onclick="showScreen('screen-menu')">Arrière</button>
+  </section>
+
+  <!-- ÉCRAN 2 : CRÉER VOTRE AVATAR -->
+  <section id="screen-avatar" class="screen stadium-bg">
+    <div>
+      <div class="panel-title">Créer votre avatar</div>
+
+      <div class="row-2" style="margin-top: 10px;">
+        <input id="avatar-firstname" class="input-light" value="KOUASSI" placeholder="PRÉNOM" />
+        <input id="avatar-lastname" class="input-light" value="KOFFI" placeholder="NOM" />
       </div>
-      <div class="hud-item">
-        <div class="hud-label">Moral</div>
-        <div class="hud-val" id="hud-morale">82%</div>
+
+      <div style="margin-top: 8px;">
+        <input id="avatar-nationality" class="input-light" value="IVOIRIEN" placeholder="NATIONALITÉ" />
       </div>
-      <div class="hud-item">
-        <div class="hud-label">Stade</div>
-        <div class="hud-val" id="hud-stadium">Niv. 1</div>
+
+      <div class="avatar-stage">
+        <div class="character-frame" id="avatar-svg-container"></div>
+
+        <div class="custom-controls">
+          <div class="selector-bar">
+            <button class="arrow-btn" onclick="cycleTrait('skin', -1)">&#8592;</button>
+            <div class="selector-label" id="label-skin">PEAU 1</div>
+            <button class="arrow-btn" onclick="cycleTrait('skin', 1)">&#8594;</button>
+          </div>
+          <div class="selector-bar">
+            <button class="arrow-btn" onclick="cycleTrait('hair', -1)">&#8592;</button>
+            <div class="selector-label" id="label-hair">COUPE 1</div>
+            <button class="arrow-btn" onclick="cycleTrait('hair', 1)">&#8594;</button>
+          </div>
+          <div class="selector-bar">
+            <button class="arrow-btn" onclick="cycleTrait('outfit', -1)">&#8592;</button>
+            <div class="selector-label" id="label-outfit">VESTE GRIS</div>
+            <button class="arrow-btn" onclick="cycleTrait('outfit', 1)">&#8594;</button>
+          </div>
+          <div class="selector-bar">
+            <button class="arrow-btn" onclick="cycleTrait('glasses', -1)">&#8592;</button>
+            <div class="selector-label" id="label-glasses">SANS LUNETTES</div>
+            <button class="arrow-btn" onclick="cycleTrait('glasses', 1)">&#8594;</button>
+          </div>
+        </div>
       </div>
     </div>
-  </header>
 
-  <main class="container">
-    <!-- ONGLET 1 : MATCH & TACTIQUE -->
-    <section id="tab-match">
-      <div class="card">
-        <div class="card-title">
-          <span>Match 2D — Ligue Ivoire 26</span>
-          <span style="font-size:0.78rem; color:var(--muted);" id="minute-label">00'</span>
-        </div>
+    <div class="row-2">
+      <button class="btn-orange" onclick="randomizeAvatar()">Aléatoire</button>
+      <button class="btn-orange" onclick="saveAvatarAndContinue()">Continuer</button>
+    </div>
+  </section>
 
-        <div class="pitch" id="pitch">
-          <div class="pitch-circle"></div>
-          <div class="dot dot-home" id="h1" style="left:16%; top:50%;"></div>
-          <div class="dot dot-home" id="h2" style="left:32%; top:28%;"></div>
-          <div class="dot dot-home" id="h3" style="left:32%; top:72%;"></div>
-          <div class="dot dot-home" id="h4" style="left:54%; top:35%;"></div>
-          <div class="dot dot-home" id="h5" style="left:66%; top:55%;"></div>
-
-          <div class="dot dot-away" id="a1" style="left:84%; top:50%;"></div>
-          <div class="dot dot-away" id="a2" style="left:68%; top:30%;"></div>
-          <div class="dot dot-away" id="a3" style="left:68%; top:70%;"></div>
-          <div class="dot dot-away" id="a4" style="left:46%; top:42%;"></div>
-          <div class="dot dot-away" id="a5" style="left:36%; top:58%;"></div>
-
-          <div class="ball" id="ball" style="left:50%; top:50%;"></div>
-        </div>
-
-        <div class="scoreboard">
-          <span id="home-name">Abidjan Élite</span>
-          <span class="score-big" id="score-text">0 - 0</span>
-          <span id="away-name">Bouaké FC</span>
-        </div>
-
-        <div class="feed" id="match-feed">
-          <div>Prêt pour le coup d'envoi. Choisis ta tactique et lance la rencontre.</div>
-        </div>
-
-        <button class="btn btn-primary" id="play-match-btn">Jouer le Match (2D)</button>
+  <!-- ÉCRAN 3 : MENU PRINCIPAL -->
+  <section id="screen-menu" class="screen stadium-bg">
+    <div>
+      <div class="header-banner">
+        <div class="logo-fcm">FCM<span>26</span></div>
+        <div class="logo-sub">Football Club Management</div>
       </div>
 
-      <div class="card">
-        <div class="card-title">Tactique &amp; Consignes</div>
-        <label class="sub-meta" for="tactic-select">Système de jeu</label>
-        <select id="tactic-select">
-          <option value="4-3-3">4-3-3 Offensif (Pressing haut)</option>
-          <option value="4-4-2">4-4-2 Équilibré (Bloc compact)</option>
-          <option value="5-3-2">5-3-2 Contre-attaque (Sécurité)</option>
-        </select>
-
-        <button class="btn btn-secondary" id="train-btn">Séance d'entraînement (+Moral / -15M FCFA)</button>
-      </div>
-    </section>
-
-    <!-- ONGLET 2 : EFFECTIF & CLASSEMENT -->
-    <section id="tab-squad" class="hidden">
-      <div class="card">
-        <div class="card-title">Effectif du Club</div>
-        <div id="squad-list"></div>
+      <div class="menu-card" onclick="openLeagueSelection()">
+        <h3>Choisissez n'importe quel</h3>
+        <p>Devenez directeur ou président de votre club préféré dans plusieurs championnats.</p>
       </div>
 
-      <div class="card">
-        <div class="card-title">Classement Championnat</div>
-        <table>
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Club</th>
-              <th>J</th>
-              <th>Diff</th>
-              <th>Pts</th>
-            </tr>
-          </thead>
-          <tbody id="standings-body"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- ONGLET 3 : STADE, MERCATO & SAUVEGARDE -->
-    <section id="tab-club" class="hidden">
-      <div class="card">
-        <div class="card-title">Stade &amp; Recettes</div>
-        <p class="sub-meta" id="stadium-info">Niveau 1 — Capacité : 12 000 places (+12M FCFA / match à domicile)</p>
-        <button class="btn btn-primary" id="upgrade-stadium-btn">Agrandir le Stade (120M FCFA)</button>
+      <div class="menu-card" onclick="openLeagueSelection()">
+        <h3>Mode carrière</h3>
+        <p>Commencez une carrière en tant que directeur ou achetez un club et devenez président !</p>
       </div>
 
-      <div class="card">
-        <div class="card-title">Mercato — Jeunes Talents</div>
-        <div id="market-list"></div>
+      <div class="menu-card" onclick="openCreateClub()">
+        <h3>Créer un club</h3>
+        <p>Développez votre propre club à partir de zéro et portez-le jusqu'aux plus grands championnats.</p>
       </div>
+    </div>
 
-      <div class="card">
-        <div class="card-title">Partie Locale</div>
-        <button class="btn btn-secondary" id="reset-save-btn">Réinitialiser la Saison 2026</button>
-      </div>
-    </section>
-  </main>
-
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="tab-match">Match 2D</button>
-    <button class="nav-btn" data-tab="tab-squad">Effectif &amp; Tab.</button>
-    <button class="nav-btn" data-tab="tab-club">Stade &amp; Mercato</button>
-  </nav>
-
-  <script>
-    const SAVE_KEY = "ivoire_fcm26_save_v1";
-
-    const defaultState = {
-      clubName: "Abidjan Élite",
-      day: 1,
-      maxDays: 14,
-      budget: 350000000,
-      morale: 82,
-      stadiumLevel: 1,
-      tactic: "4-3-3",
-      players: [
-        { id: 1, name: "K. Kouadio", pos: "GB", ovr: 77 },
-        { id: 2, name: "S. Touré", pos: "DEF", ovr: 79 },
-        { id: 3, name: "M. Koné", pos: "MIL", ovr: 81 },
-        { id: 4, name: "Y. Diomandé", pos: "MIL", ovr: 78 },
-        { id: 5, name: "A. Bamba", pos: "ATT", ovr: 82 }
-      ],
-      market: [
-        { id: 101, name: "D. Traoré (19 ans)", pos: "ATT", ovr: 80, price: 95000000 },
-        { id: 102, name: "L. Bakayoko (20 ans)", pos: "MIL", ovr: 79, price: 80000000 },
-        { id: 103, name: "E. Sangaré (18 ans)", pos: "DEF", ovr: 78, price: 70000000 }
-      ],
-      teams: [
-        { name: "Abidjan Élite", ovr: 79, played: 0, gf: 0, ga: 0, pts: 0, isUser: true },
-        { name: "Bouaké FC", ovr: 77, played: 0, gf: 0, ga: 0, pts: 0 },
-        { name: "Yamoussoukro Utd", ovr: 76, played: 0, gf: 0, ga: 0, pts: 0 },
-        { name: "San-Pédro Sporting", ovr: 80, played: 0, gf: 0, ga: 0, pts: 0 },
-        { name: "Korhogo Athletic", ovr: 74, played: 0, gf: 0, ga: 0, pts: 0 },
-        { name: "Daloa City", ovr: 75, played: 0, gf: 0, ga: 0, pts: 0 }
-      ]
-    };
-
-    let state = loadState();
-    let matchTimer = null;
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(SAVE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
-      } catch (e) {
-        return structuredClone(defaultState);
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
-      } catch (e) {}
-    }
-
-    function formatMoney(val) {
-      if (Math.abs(val) >= 1000000) {
-        return Math.round(val / 1000000) + "M FCFA";
-      }
-      return val.toLocaleString("fr-FR") + " FCFA";
-    }
-
-    function getTeamOvr() {
-      const avg = state.players.reduce((acc, p) => acc + p.ovr, 0) / Math.max(1, state.players.length);
-      const tacticBonus = state.tactic === "4-3-3" ? 1 : state.tactic === "4-4-2" ? 0.5 : 0;
-      const moraleBonus = (state.morale - 75) * 0.08;
-      return Math.round(avg + tacticBonus + moraleBonus);
-    }
-
-    function getOpponentForDay() {
-      const opponents = state.teams.filter(t => !t.isUser);
-      return opponents[(state.day - 1) % opponents.length];
-    }
-
-    function addFeed(text) {
-      const feed = document.getElementById("match-feed");
-      const line = document.createElement("div");
-      line.textContent = text;
-      feed.prepend(line);
-    }
-
-    function renderHUD() {
-      document.getElementById("day-badge").textContent = `J${Math.min(state.day, state.maxDays)} / ${state.maxDays}`;
-      document.getElementById("hud-budget").textContent = formatMoney(state.budget);
-      document.getElementById("hud-morale").textContent = `${state.morale}%`;
-      document.getElementById("hud-stadium").textContent = `Niv. ${state.stadiumLevel}`;
-
-      const cap = 12000 + (state.stadiumLevel - 1) * 8000;
-      const gate = 12000000 + (state.stadiumLevel - 1) * 8000000;
-      document.getElementById("stadium-info").textContent =
-        `Niveau ${state.stadiumLevel} — Capacité : ${cap.toLocaleString("fr-FR")} places (+${formatMoney(gate)} / match)`;
-
-      const opp = getOpponentForDay();
-      document.getElementById("home-name").textContent = state.clubName;
-      document.getElementById("away-name").textContent = opp.name;
-      document.getElementById("tactic-select").value = state.tactic;
-    }
-
-    function renderSquad() {
-      const list = document.getElementById("squad-list");
-      list.innerHTML = "";
-      state.players.forEach(p => {
-        const row = document.createElement("div");
-        row.className = "player-row";
-        row.innerHTML = `
+    <div>
+      <div class="manager-bar" onclick="showScreen('screen-avatar')">
+        <div class="manager-info">
+          <div id="mini-avatar-container"></div>
           <div>
-            <span class="pos-tag">${p.pos}</span>
-            <strong>${p.name}</strong>
+            <div style="font-weight:900; font-size:0.95rem;" id="hud-manager-name">K. KOFFI</div>
+            <div style="font-size:0.75rem; color:var(--gold);" id="hud-pack-label">DONNÉES 30/01/2026</div>
           </div>
-          <div style="font-weight:800; color:var(--amber-2);">OVR ${p.ovr}</div>
-        `;
-        list.appendChild(row);
-      });
-    }
+        </div>
+        <div class="level-badge">1</div>
+      </div>
+    </div>
+  </section>
 
-    function renderStandings() {
-      const tbody = document.getElementById("standings-body");
-      const sorted = [...state.teams].sort((a, b) => {
-        if (b.pts !== a.pts) return b.pts - a.pts;
-        return (b.gf - b.ga) - (a.gf - a.ga);
-      });
-      tbody.innerHTML = "";
-      sorted.forEach((t, idx) => {
-        const diff = t.gf - t.ga;
-        const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td>${idx + 1}</td>
-          <td class="${t.isUser ? "my-club" : ""}">${t.name}</td>
-          <td>${t.played}</td>
-          <td>${diffStr}</td>
-          <td><strong>${t.pts}</strong></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
+  <!-- ÉCRAN 4 : SÉLECTION MULTI-CHAMPIONNATS & CLUBS -->
+  <section id="screen-leagues" class="screen stadium-bg">
+    <div>
+      <select id="league-select" class="select-dark" onchange="renderClubList()"></select>
 
-    function renderMarket() {
-      const list = document.getElementById("market-list");
-      list.innerHTML = "";
-      if (state.market.length === 0) {
-        list.innerHTML = `<p class="sub-meta">Tous les jeunes talents disponibles ont été recrutés pour cette fenêtre.</p>`;
-        return;
-      }
-      state.market.forEach(item => {
-        const row = document.createElement("div");
-        row.className = "player-row";
-        row.innerHTML = `
-          <div>
-            <span class="pos-tag">${item.pos}</span>
-            <strong>${item.name}</strong>
-            <div class="sub-meta">OVR ${item.ovr} • ${formatMoney(item.price)}</div>
+      <div class="club-list" id="club-list"></div>
+
+      <div class="card-box" id="selected-club-preview" style="margin-bottom:8px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1.02rem; color:var(--gold);" id="preview-club-name">ASEC MIMOSAS</strong>
+          <span style="font-size:0.78rem; color:#4ade80; font-weight:800;">SANTÉ : TRÈS BONNE</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <small>Budget Annuel</small>
+            <strong id="preview-budget">450M FCFA</strong>
           </div>
-          <button class="btn btn-primary btn-sm" data-buy="${item.id}">Recruter</button>
-        `;
-        list.appendChild(row);
-      });
+          <div class="stat-tile">
+            <small>Prime Objectifs</small>
+            <strong id="preview-bonus">12 000 PIÈCES</strong>
+          </div>
+        </div>
+        <div class="row-2">
+          <button class="btn-orange" style="padding:9px; font-size:0.82rem;" onclick="openClubDetailFromList()">Voir plus</button>
+          <button class="btn-blue" style="padding:9px; font-size:0.82rem; margin-bottom:0;" onclick="openCommitteeOffer()">Signer</button>
+        </div>
+      </div>
+    </div>
 
-      list.querySelectorAll("[data-buy]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = Number(btn.getAttribute("data-buy"));
-          const idx = state.market.findIndex(m => m.id === id);
-          if (idx === -1) return;
-          const prospect = state.market[idx];
-          if (state.budget < prospect.price) {
-            alert("Budget insuffisant pour ce transfert.");
-            return;
-          }
-          state.budget -= prospect.price;
-          state.players.push({
-            id: prospect.id,
-            name: prospect.name.replace(/\s*\(.*\)/, ""),
-            pos: prospect.pos,
-            ovr: prospect.ovr
-          });
-          state.market.splice(idx, 1);
-          saveState();
-          renderAll();
-        });
-      });
-    }
+    <button class="btn-orange" onclick="showScreen('screen-menu')">Arrière</button>
+  </section>
 
-    function renderAll() {
-      renderHUD();
-      renderSquad();
-      renderStandings();
-      renderMarket();
-    }
+  <!-- ÉCRAN 5 : CRÉER VOTRE CLUB -->
+  <section id="screen-create-club" class="screen stadium-bg">
+    <div>
+      <div class="panel-title">Créer votre club</div>
 
-    function movePitchDots(ballX, ballY) {
-      const ball = document.getElementById("ball");
-      ball.style.left = `${ballX}%`;
-      ball.style.top = `${ballY}%`;
+      <div style="display:flex; justify-content:center; margin:8px 0;">
+        <div class="character-frame" style="min-height:175px; width:100%;" id="club-creator-avatar"></div>
+      </div>
 
-      const hOffsets = [
-        [-30, 0], [-14, -22], [-14, 22], [6, -15], [16, 8]
-      ];
-      hOffsets.forEach(([dx, dy], i) => {
-        const el = document.getElementById(`h${i + 1}`);
-        const nx = Math.max(12, Math.min(82, ballX + dx));
-        const ny = Math.max(15, Math.min(85, ballY + dy));
-        el.style.left = `${nx}%`;
-        el.style.top = `${ny}%`;
-      });
+      <div class="row-2">
+        <input id="new-club-name" class="input-light" value="ABOBO UNITED" placeholder="ENTRER NOM CLUB" />
+        <input id="new-stadium-name" class="input-light" value="STADE FELIX" placeholder="ENTREZ NOM TERRAIN" />
+      </div>
 
-      const aOffsets = [
-        [30, 0], [14, -20], [14, 20], [-6, -12], [-16, 10]
-      ];
-      aOffsets.forEach(([dx, dy], i) => {
-        const el = document.getElementById(`a${i + 1}`);
-        const nx = Math.max(18, Math.min(88, ballX + dx));
-        const ny = Math.max(15, Math.min(85, ballY + dy));
-        el.style.left = `${nx}%`;
-        el.style.top = `${ny}%`;
-      });
-    }
+      <div style="font-size:0.75rem; font-weight:800; color:var(--gold); text-align:center; margin-top:8px; text-transform:uppercase;">
+        Sélectionner pays préféré
+      </div>
+      <div class="country-grid" id="country-grid"></div>
 
-    function finishMatchday(homeGoals, awayGoals, oppName) {
-      const userTeam = state.teams.find(t => t.isUser);
-      const oppTeam = state.teams.find(t => t.name === oppName);
-      const userOvr = getTeamOvr();
+      <div style="font-size:0.75rem; font-weight:800; color:var(--gold); text-align:center; text-transform:uppercase;">
+        Choisissez votre rôle
+      </div>
+      <div class="row-2" style="margin-top:6px;">
+        <button class="role-btn active" id="role-dof" onclick="setRole('DIRECTEUR DU FOOTBALL')">Directeur du Football</button>
+        <button class="role-btn" id="role-pres" onclick="setRole('PRÉSIDENT')">Président</button>
+      </div>
+    </div>
 
-      userTeam.ovr = userOvr;
-      userTeam.played += 1;
-      userTeam.gf += homeGoals;
-      userTeam.ga += awayGoals;
+    <div class="row-2" style="margin-top:10px;">
+      <button class="btn-orange" onclick="showScreen('screen-menu')">Arrière</button>
+      <button class="btn-orange" onclick="createCustomClubAndOpen()">Prochain</button>
+    </div>
+  </section>
 
-      oppTeam.played += 1;
-      oppTeam.gf += awayGoals;
-      oppTeam.ga += homeGoals;
+  <!-- ÉCRAN 6 : FICHE DÉTAILLÉE DU CLUB -->
+  <section id="screen-club-detail" class="screen stadium-bg">
+    <div>
+      <div class="panel-title" id="detail-club-header">ASEC MIMOSAS • OVR 84</div>
 
-      const gateBonus = 12000000 + (state.stadiumLevel - 1) * 8000000;
+      <div class="card-box" style="margin-top:10px;">
+        <div style="display:flex; justify-content:space-around; align-items:center; margin-bottom:10px;">
+          <div style="text-align:center;">
+            <svg width="62" height="68" viewBox="0 0 80 88">
+              <path d="M20 12 L30 6 L50 6 L60 12 L74 24 L66 36 L58 30 L58 80 L22 80 L22 30 L14 36 L6 24 Z" id="kit-home-svg" fill="#f59e0b" stroke="#fff" stroke-width="2.5"/>
+            </svg>
+            <div style="font-size:0.7rem; color:var(--muted);">DOMICILE</div>
+          </div>
+          <div style="text-align:center;">
+            <svg width="62" height="68" viewBox="0 0 80 88">
+              <path d="M20 12 L30 6 L50 6 L60 12 L74 24 L66 36 L58 30 L58 80 L22 80 L22 30 L14 36 L6 24 Z" id="kit-away-svg" fill="#16a34a" stroke="#fff" stroke-width="2.5"/>
+            </svg>
+            <div style="font-size:0.7rem; color:var(--muted);">EXTÉRIEUR</div>
+          </div>
+        </div>
 
-      if (homeGoals > awayGoals) {
-        userTeam.pts += 3;
-        state.budget += 15000000 + gateBonus;
-        state.morale = Math.min(100, state.morale + 4);
-        addFeed(`Fin du match : Victoire ${homeGoals}-${awayGoals
+        <div class="stat-grid">
+          <div class="stat-tile"><small>Stade</small><strong id="detail-stadium">Félix Houphouët</strong></div>
+          <div class="stat-tile"><small>Capacité</small><strong id="detail-capacity">33 000</strong></div>
+          <div class="stat-tile"><small>Budget Annuel</small><strong id="detail-budget">450M FCFA</strong></div>
+          <div class="stat-tile"><small>Objectif Saison</small><strong>REMPORTER LA LIGUE</strong></div>
+        </div>
+
+        <button class="btn-blue" style="margin-top:8px; margin-bottom:8px;" onclick="openCommitteeOffer()">Appliquer</button>
+        <button class="btn-orange" onclick="openCommitteeOffer()">Acheter le club • 225 000</button>
+      </div>
+    </div>
+
+    <button class="btn-orange" onclick="showScreen('screen-leagues')">Arrière</button>
+  </section>
+
+  <!-- ÉCRAN 7 : OFFRE DU COMITÉ (SCÈNE PERSONNAGE DANS LE STADE) -->
+  <section id="screen-committee" class="screen stadium-bg">
+    <div>
+      <div class="panel-title">Comité du Club</div>
+
+      <div style="display:flex; justify-content:center; margin:10px 0;">
+        <div class="character-frame" style="min-height:240px; width:100%;" id="committee-character-container"></div>
+      </div>
+
+      <div class="committee-box">
+        <p style="margin:0; font-size:0.9rem; line-height:1.45;" id
