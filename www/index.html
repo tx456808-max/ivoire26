@@ -2,135 +2,705 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Ivoire FCM26</title>
   <style>
+    :root {
+      --bg: #060911;
+      --panel: #0f172a;
+      --panel-2: #162033;
+      --border: #1e293b;
+      --amber: #f59e0b;
+      --amber-2: #fbbf24;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
       margin: 0;
-      padding: 16px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #070b14;
-      color: #f8fafc;
+      padding: 0 0 78px 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
     }
-    h1 {
-      color: #f59e0b;
-      font-size: 1.4rem;
-      margin: 0 0 8px 0;
+
+    .topbar {
+      background: linear-gradient(180deg, #111c33 0%, #0b1220 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    p {
-      color: #cbd5e1;
-      line-height: 1.45;
-    }
-    .box {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 12px;
-      padding: 16px;
-      margin-top: 14px;
-    }
-    button {
-      background: #f59e0b;
-      color: #090d16;
-      border: none;
-      border-radius: 8px;
-      padding: 12px 16px;
-      font-weight: 700;
-      font-size: 1rem;
-      cursor: pointer;
-      width: 100%;
-      margin-top: 10px;
-    }
-    .hidden {
-      display: none;
-    }
-    .stat {
+
+    .brand-row {
       display: flex;
       justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid #1f2937;
-      font-size: 0.95rem;
+      align-items: center;
+      gap: 8px;
     }
-    .stat:last-child {
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--amber);
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hud-item {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+
+    .hud-label {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .hud-val {
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .container {
+      padding: 12px 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pitch {
+      position: relative;
+      height: 175px;
+      border-radius: 10px;
+      background: repeating-linear-gradient(
+        90deg,
+        #14532d 0px,
+        #14532d 28px,
+        #166534 28px,
+        #166534 56px
+      );
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      overflow: hidden;
+    }
+
+    .pitch::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .pitch-circle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      margin: -22px 0 0 -22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .dot {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: left 0.35s ease, top 0.35s ease;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .dot-home {
+      background: var(--amber-2);
+      border: 2px solid #090d16;
+    }
+
+    .dot-away {
+      background: #38bdf8;
+      border: 2px solid #090d16;
+    }
+
+    .ball {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 1.5px solid #090d16;
+      transform: translate(-50%, -50%);
+      transition: left 0.3s ease, top 0.3s ease;
+      z-index: 4;
+    }
+
+    .scoreboard {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--panel-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-weight: 700;
+    }
+
+    .score-big {
+      font-size: 1.25rem;
+      color: var(--amber-2);
+      padding: 0 10px;
+    }
+
+    .feed {
+      margin-top: 10px;
+      max-height: 115px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .feed div {
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+    }
+
+    .feed div:last-child {
       border-bottom: none;
+    }
+
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #090d16;
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      margin-top: 0;
+    }
+
+    select {
+      width: 100%;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    .player-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .player-row:last-child {
+      border-bottom: none;
+    }
+
+    .pos-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #1e293b;
+      color: var(--amber-2);
+      margin-right: 6px;
+    }
+
+    .sub-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+
+    th, td {
+      padding: 7px 4px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .my-club {
+      color: var(--amber-2);
+      font-weight: 700;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0b1220;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .hidden {
+      display: none;
     }
   </style>
 </head>
 <body>
-  <h1>IVOIRE FCM26</h1>
-  <p>Directeur Sportif &amp; Président — Saison 2026</p>
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand-title">IVOIRE FCM26</div>
+      <div class="badge" id="day-badge">J1 / 14</div>
+    </div>
+    <div class="hud">
+      <div class="hud-item">
+        <div class="hud-label">Budget</div>
+        <div class="hud-val" id="hud-budget">350M FCFA</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Moral</div>
+        <div class="hud-val" id="hud-morale">82%</div>
+      </div>
+      <div class="hud-item">
+        <div class="hud-label">Stade</div>
+        <div class="hud-val" id="hud-stadium">Niv. 1</div>
+      </div>
+    </div>
+  </header>
 
-  <div id="home-screen" class="box">
-    <p id="status">Moteur local actif — Prêt à démarrer la saison.</p>
-    <button id="start-btn" type="button">Lancer la Saison</button>
-  </div>
+  <main class="container">
+    <!-- ONGLET 1 : MATCH & TACTIQUE -->
+    <section id="tab-match">
+      <div class="card">
+        <div class="card-title">
+          <span>Match 2D — Ligue Ivoire 26</span>
+          <span style="font-size:0.78rem; color:var(--muted);" id="minute-label">00'</span>
+        </div>
 
-  <div id="season-screen" class="box hidden">
-    <h2 style="margin:0 0 10px 0; font-size:1.15rem; color:#fbbf24;">Tableau de Bord — Saison 2026</h2>
-    <div class="stat"><span>Journée</span><strong id="matchday">1 / 30</strong></div>
-    <div class="stat"><span>Budget Club</span><strong id="budget">250 000 000 FCFA</strong></div>
-    <div class="stat"><span>Moral de l'équipe</span><strong id="morale">80%</strong></div>
-    <div class="stat"><span>Dernier résultat</span><strong id="last-result">En attente du coup d'envoi</strong></div>
+        <div class="pitch" id="pitch">
+          <div class="pitch-circle"></div>
+          <div class="dot dot-home" id="h1" style="left:16%; top:50%;"></div>
+          <div class="dot dot-home" id="h2" style="left:32%; top:28%;"></div>
+          <div class="dot dot-home" id="h3" style="left:32%; top:72%;"></div>
+          <div class="dot dot-home" id="h4" style="left:54%; top:35%;"></div>
+          <div class="dot dot-home" id="h5" style="left:66%; top:55%;"></div>
 
-    <button id="next-match-btn" type="button">Jouer la Journée Suivante</button>
-    <button id="reset-btn" type="button" style="background:#334155; color:#f8fafc;">Retour à l'accueil</button>
-  </div>
+          <div class="dot dot-away" id="a1" style="left:84%; top:50%;"></div>
+          <div class="dot dot-away" id="a2" style="left:68%; top:30%;"></div>
+          <div class="dot dot-away" id="a3" style="left:68%; top:70%;"></div>
+          <div class="dot dot-away" id="a4" style="left:46%; top:42%;"></div>
+          <div class="dot dot-away" id="a5" style="left:36%; top:58%;"></div>
+
+          <div class="ball" id="ball" style="left:50%; top:50%;"></div>
+        </div>
+
+        <div class="scoreboard">
+          <span id="home-name">Abidjan Élite</span>
+          <span class="score-big" id="score-text">0 - 0</span>
+          <span id="away-name">Bouaké FC</span>
+        </div>
+
+        <div class="feed" id="match-feed">
+          <div>Prêt pour le coup d'envoi. Choisis ta tactique et lance la rencontre.</div>
+        </div>
+
+        <button class="btn btn-primary" id="play-match-btn">Jouer le Match (2D)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Tactique &amp; Consignes</div>
+        <label class="sub-meta" for="tactic-select">Système de jeu</label>
+        <select id="tactic-select">
+          <option value="4-3-3">4-3-3 Offensif (Pressing haut)</option>
+          <option value="4-4-2">4-4-2 Équilibré (Bloc compact)</option>
+          <option value="5-3-2">5-3-2 Contre-attaque (Sécurité)</option>
+        </select>
+
+        <button class="btn btn-secondary" id="train-btn">Séance d'entraînement (+Moral / -15M FCFA)</button>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : EFFECTIF & CLASSEMENT -->
+    <section id="tab-squad" class="hidden">
+      <div class="card">
+        <div class="card-title">Effectif du Club</div>
+        <div id="squad-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Classement Championnat</div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Club</th>
+              <th>J</th>
+              <th>Diff</th>
+              <th>Pts</th>
+            </tr>
+          </thead>
+          <tbody id="standings-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : STADE, MERCATO & SAUVEGARDE -->
+    <section id="tab-club" class="hidden">
+      <div class="card">
+        <div class="card-title">Stade &amp; Recettes</div>
+        <p class="sub-meta" id="stadium-info">Niveau 1 — Capacité : 12 000 places (+12M FCFA / match à domicile)</p>
+        <button class="btn btn-primary" id="upgrade-stadium-btn">Agrandir le Stade (120M FCFA)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mercato — Jeunes Talents</div>
+        <div id="market-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Partie Locale</div>
+        <button class="btn btn-secondary" id="reset-save-btn">Réinitialiser la Saison 2026</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="tab-match">Match 2D</button>
+    <button class="nav-btn" data-tab="tab-squad">Effectif &amp; Tab.</button>
+    <button class="nav-btn" data-tab="tab-club">Stade &amp; Mercato</button>
+  </nav>
 
   <script>
-    let day = 1;
-    let budget = 250000000;
-    let morale = 80;
+    const SAVE_KEY = "ivoire_fcm26_save_v1";
 
-    const homeScreen = document.getElementById("home-screen");
-    const seasonScreen = document.getElementById("season-screen");
-    const startBtn = document.getElementById("start-btn");
-    const nextMatchBtn = document.getElementById("next-match-btn");
-    const resetBtn = document.getElementById("reset-btn");
+    const defaultState = {
+      clubName: "Abidjan Élite",
+      day: 1,
+      maxDays: 14,
+      budget: 350000000,
+      morale: 82,
+      stadiumLevel: 1,
+      tactic: "4-3-3",
+      players: [
+        { id: 1, name: "K. Kouadio", pos: "GB", ovr: 77 },
+        { id: 2, name: "S. Touré", pos: "DEF", ovr: 79 },
+        { id: 3, name: "M. Koné", pos: "MIL", ovr: 81 },
+        { id: 4, name: "Y. Diomandé", pos: "MIL", ovr: 78 },
+        { id: 5, name: "A. Bamba", pos: "ATT", ovr: 82 }
+      ],
+      market: [
+        { id: 101, name: "D. Traoré (19 ans)", pos: "ATT", ovr: 80, price: 95000000 },
+        { id: 102, name: "L. Bakayoko (20 ans)", pos: "MIL", ovr: 79, price: 80000000 },
+        { id: 103, name: "E. Sangaré (18 ans)", pos: "DEF", ovr: 78, price: 70000000 }
+      ],
+      teams: [
+        { name: "Abidjan Élite", ovr: 79, played: 0, gf: 0, ga: 0, pts: 0, isUser: true },
+        { name: "Bouaké FC", ovr: 77, played: 0, gf: 0, ga: 0, pts: 0 },
+        { name: "Yamoussoukro Utd", ovr: 76, played: 0, gf: 0, ga: 0, pts: 0 },
+        { name: "San-Pédro Sporting", ovr: 80, played: 0, gf: 0, ga: 0, pts: 0 },
+        { name: "Korhogo Athletic", ovr: 74, played: 0, gf: 0, ga: 0, pts: 0 },
+        { name: "Daloa City", ovr: 75, played: 0, gf: 0, ga: 0, pts: 0 }
+      ]
+    };
 
-    function updateUI(resultText) {
-      document.getElementById("matchday").textContent = day + " / 30";
-      document.getElementById("budget").textContent = budget.toLocaleString("fr-FR") + " FCFA";
-      document.getElementById("morale").textContent = morale + "%";
-      if (resultText) {
-        document.getElementById("last-result").textContent = resultText;
+    let state = loadState();
+    let matchTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch (e) {
+        return structuredClone(defaultState);
       }
     }
 
-    startBtn.addEventListener("click", function () {
-      homeScreen.classList.add("hidden");
-      seasonScreen.classList.remove("hidden");
-      updateUI("Saison lancée ! Prépare ton premier match.");
-    });
+    function saveState() {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
 
-    nextMatchBtn.addEventListener("click", function () {
-      if (day > 30) {
-        updateUI("Saison terminée ! Appuie sur Retour à l'accueil.");
+    function formatMoney(val) {
+      if (Math.abs(val) >= 1000000) {
+        return Math.round(val / 1000000) + "M FCFA";
+      }
+      return val.toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function getTeamOvr() {
+      const avg = state.players.reduce((acc, p) => acc + p.ovr, 0) / Math.max(1, state.players.length);
+      const tacticBonus = state.tactic === "4-3-3" ? 1 : state.tactic === "4-4-2" ? 0.5 : 0;
+      const moraleBonus = (state.morale - 75) * 0.08;
+      return Math.round(avg + tacticBonus + moraleBonus);
+    }
+
+    function getOpponentForDay() {
+      const opponents = state.teams.filter(t => !t.isUser);
+      return opponents[(state.day - 1) % opponents.length];
+    }
+
+    function addFeed(text) {
+      const feed = document.getElementById("match-feed");
+      const line = document.createElement("div");
+      line.textContent = text;
+      feed.prepend(line);
+    }
+
+    function renderHUD() {
+      document.getElementById("day-badge").textContent = `J${Math.min(state.day, state.maxDays)} / ${state.maxDays}`;
+      document.getElementById("hud-budget").textContent = formatMoney(state.budget);
+      document.getElementById("hud-morale").textContent = `${state.morale}%`;
+      document.getElementById("hud-stadium").textContent = `Niv. ${state.stadiumLevel}`;
+
+      const cap = 12000 + (state.stadiumLevel - 1) * 8000;
+      const gate = 12000000 + (state.stadiumLevel - 1) * 8000000;
+      document.getElementById("stadium-info").textContent =
+        `Niveau ${state.stadiumLevel} — Capacité : ${cap.toLocaleString("fr-FR")} places (+${formatMoney(gate)} / match)`;
+
+      const opp = getOpponentForDay();
+      document.getElementById("home-name").textContent = state.clubName;
+      document.getElementById("away-name").textContent = opp.name;
+      document.getElementById("tactic-select").value = state.tactic;
+    }
+
+    function renderSquad() {
+      const list = document.getElementById("squad-list");
+      list.innerHTML = "";
+      state.players.forEach(p => {
+        const row = document.createElement("div");
+        row.className = "player-row";
+        row.innerHTML = `
+          <div>
+            <span class="pos-tag">${p.pos}</span>
+            <strong>${p.name}</strong>
+          </div>
+          <div style="font-weight:800; color:var(--amber-2);">OVR ${p.ovr}</div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderStandings() {
+      const tbody = document.getElementById("standings-body");
+      const sorted = [...state.teams].sort((a, b) => {
+        if (b.pts !== a.pts) return b.pts - a.pts;
+        return (b.gf - b.ga) - (a.gf - a.ga);
+      });
+      tbody.innerHTML = "";
+      sorted.forEach((t, idx) => {
+        const diff = t.gf - t.ga;
+        const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td class="${t.isUser ? "my-club" : ""}">${t.name}</td>
+          <td>${t.played}</td>
+          <td>${diffStr}</td>
+          <td><strong>${t.pts}</strong></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderMarket() {
+      const list = document.getElementById("market-list");
+      list.innerHTML = "";
+      if (state.market.length === 0) {
+        list.innerHTML = `<p class="sub-meta">Tous les jeunes talents disponibles ont été recrutés pour cette fenêtre.</p>`;
         return;
       }
-      const butsPour = Math.floor(Math.random() * 4);
-      const butsContre = Math.floor(Math.random() * 3);
-      let issue = "";
-      if (butsPour > butsContre) {
-        budget += 10000000;
-        morale = Math.min(100, morale + 5);
-        issue = "Victoire " + butsPour + "-" + butsContre + " (+10M FCFA)";
-      } else if (butsPour === butsContre) {
-        budget += 4000000;
-        issue = "Nul " + butsPour + "-" + butsContre + " (+4M FCFA)";
-      } else {
-        morale = Math.max(20, morale - 5);
-        issue = "Défaite " + butsPour + "-" + butsContre;
-      }
-      day += 1;
-      updateUI(issue);
-    });
+      state.market.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "player-row";
+        row.innerHTML = `
+          <div>
+            <span class="pos-tag">${item.pos}</span>
+            <strong>${item.name}</strong>
+            <div class="sub-meta">OVR ${item.ovr} • ${formatMoney(item.price)}</div>
+          </div>
+          <button class="btn btn-primary btn-sm" data-buy="${item.id}">Recruter</button>
+        `;
+        list.appendChild(row);
+      });
 
-    resetBtn.addEventListener("click", function () {
-      day = 1;
-      budget = 250000000;
-      morale = 80;
-      seasonScreen.classList.add("hidden");
-      homeScreen.classList.remove("hidden");
-    });
-  </script>
-</body>
-</html>
+      list.querySelectorAll("[data-buy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-buy"));
+          const idx = state.market.findIndex(m => m.id === id);
+          if (idx === -1) return;
+          const prospect = state.market[idx];
+          if (state.budget < prospect.price) {
+            alert("Budget insuffisant pour ce transfert.");
+            return;
+          }
+          state.budget -= prospect.price;
+          state.players.push({
+            id: prospect.id,
+            name: prospect.name.replace(/\s*\(.*\)/, ""),
+            pos: prospect.pos,
+            ovr: prospect.ovr
+          });
+          state.market.splice(idx, 1);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderAll() {
+      renderHUD();
+      renderSquad();
+      renderStandings();
+      renderMarket();
+    }
+
+    function movePitchDots(ballX, ballY) {
+      const ball = document.getElementById("ball");
+      ball.style.left = `${ballX}%`;
+      ball.style.top = `${ballY}%`;
+
+      const hOffsets = [
+        [-30, 0], [-14, -22], [-14, 22], [6, -15], [16, 8]
+      ];
+      hOffsets.forEach(([dx, dy], i) => {
+        const el = document.getElementById(`h${i + 1}`);
+        const nx = Math.max(12, Math.min(82, ballX + dx));
+        const ny = Math.max(15, Math.min(85, ballY + dy));
+        el.style.left = `${nx}%`;
+        el.style.top = `${ny}%`;
+      });
+
+      const aOffsets = [
+        [30, 0], [14, -20], [14, 20], [-6, -12], [-16, 10]
+      ];
+      aOffsets.forEach(([dx, dy], i) => {
+        const el = document.getElementById(`a${i + 1}`);
+        const nx = Math.max(18, Math.min(88, ballX + dx));
+        const ny = Math.max(15, Math.min(85, ballY + dy));
+        el.style.left = `${nx}%`;
+        el.style.top = `${ny}%`;
+      });
+    }
+
+    function finishMatchday(homeGoals, awayGoals, oppName) {
+      const userTeam = state.teams.find(t => t.isUser);
+      const oppTeam = state.teams.find(t => t.name === oppName);
+      const userOvr = getTeamOvr();
+
+      userTeam.ovr = userOvr;
+      userTeam.played += 1;
+      userTeam.gf += homeGoals;
+      userTeam.ga += awayGoals;
+
+      oppTeam.played += 1;
+      oppTeam.gf += awayGoals;
+      oppTeam.ga += homeGoals;
+
+      const gateBonus = 12000000 + (state.stadiumLevel - 1) * 8000000;
+
+      if (homeGoals > awayGoals) {
+        userTeam.pts += 3;
+        state.budget += 15000000 + gateBonus;
+        state.morale = Math.min(100, state.morale + 4);
+        addFeed(`Fin du match : Victoire ${homeGoals}-${awayGoals
